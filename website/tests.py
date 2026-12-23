@@ -46,6 +46,9 @@ class HomePageTests(TestCase):
         self.assertContains(response, "Pariwesh Rai")
         self.assertContains(response, "Worship Team 2026")
         self.assertContains(response, "CHRISTMAS SEASON")
+        self.assertContains(response, 'class="holiday-garland"')
+        self.assertContains(response, 'class="holiday-hat"')
+        self.assertContains(response, 'class="holiday-snowman')
 
     def test_public_pages_have_canonical_and_search_metadata(self):
         pages = (

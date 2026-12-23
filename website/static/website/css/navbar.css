@@ -1,5 +1,6 @@
 .site-nav {
     position: sticky;
+    isolation: isolate;
     top: 0;
     z-index: 1000;
     display: flex;
@@ -10,6 +11,139 @@
     border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     background: rgba(15, 23, 42, 0.92);
     backdrop-filter: blur(18px);
+}
+
+.holiday-garland {
+    display: none;
+}
+
+html.holiday-decorations .holiday-garland {
+    position: absolute;
+    top: 0;
+    left: 15%;
+    display: block;
+    width: 70%;
+    height: 24px;
+    pointer-events: none;
+}
+
+html.holiday-decorations .holiday-garland::before {
+    position: absolute;
+    inset: 0 0 3px;
+    border-bottom: 2px solid #228044;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    content: "";
+}
+
+html.holiday-decorations .holiday-garland::after {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 8% 55%, #ef4444 0 2px, transparent 2.7px),
+        radial-gradient(circle at 22% 82%, #facc15 0 2px, transparent 2.7px),
+        radial-gradient(circle at 36% 96%, #f8fafc 0 2px, transparent 2.7px),
+        radial-gradient(circle at 50% 100%, #ef4444 0 2px, transparent 2.7px),
+        radial-gradient(circle at 64% 96%, #facc15 0 2px, transparent 2.7px),
+        radial-gradient(circle at 78% 82%, #f8fafc 0 2px, transparent 2.7px),
+        radial-gradient(circle at 92% 55%, #ef4444 0 2px, transparent 2.7px);
+    content: "";
+}
+
+.holiday-hat-letter {
+    position: relative;
+    display: inline-block;
+}
+
+.holiday-hat {
+    display: none;
+}
+
+html.holiday-decorations .holiday-hat {
+    position: absolute;
+    top: -0.62em;
+    left: -0.08em;
+    display: block;
+    width: 1em;
+    height: 0.75em;
+    font-size: clamp(8px, 0.34em, 18px);
+    transform: rotate(-15deg);
+    background: radial-gradient(circle at 76% 10%, #fff 0 0.14em, transparent 0.17em);
+}
+
+html.holiday-decorations .holiday-hat::before {
+    position: absolute;
+    inset: 20% 5% 25% 15%;
+    background: #dc2626;
+    clip-path: polygon(0 100%, 100% 100%, 75% 0);
+    content: "";
+}
+
+html.holiday-decorations .holiday-hat::after {
+    position: absolute;
+    right: 0;
+    bottom: 12%;
+    left: 8%;
+    height: 18%;
+    border-radius: 999px;
+    background: #fff;
+    content: "";
+}
+
+.holiday-snowman {
+    display: none;
+}
+
+html.holiday-decorations .holiday-snowman {
+    position: absolute;
+    z-index: 2;
+    display: block;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 2px 4px rgba(2, 6, 23, 0.3));
+}
+
+.hero,
+.about,
+.events,
+.gallery,
+.story,
+.join,
+.leaders,
+.what-we-do,
+footer {
+    position: relative;
+}
+
+.holiday-snowman--hero {
+    right: 4%;
+    bottom: 8%;
+}
+
+.holiday-snowman--about {
+    right: 3%;
+    bottom: 12%;
+}
+
+.holiday-snowman--story {
+    right: 3%;
+    bottom: 8%;
+}
+
+.holiday-snowman--events {
+    top: 8%;
+    right: 3%;
+}
+
+.holiday-snowman--gallery {
+    top: 9%;
+    right: 3%;
+}
+
+.holiday-snowman--footer {
+    top: 22%;
+    right: 5%;
 }
 
 .site-nav .brand {
